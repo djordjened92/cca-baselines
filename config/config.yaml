@@ -1,0 +1,32 @@
+DATA_ROOT: 'data/EPFL'
+DATASETS: [EPFL-Laboratory, EPFL-Terrace, EPFL-Basketball]
+
+MAX_DIST: # dist/CONV_TO_M to covert to meters
+    PETS2009_S2_L1_5_8: 26.56
+    EPFL-Laboratory: 44.23
+    EPFL-Terrace: 50.83
+    CAMPUS_Garden1: 85.23
+    AIC20-S01: 0.00001
+    AIC20-S02: 0.00001
+    EPFL-Basketball: 153.54
+
+METHODS: [kmeans, kmeans++, dbscan, graph_cc, clique_cover]
+
+KMEANS:
+    N_CLUSTERS: 'max_per_camera' # 'max_per_camera' or 'gt' (oracle)
+    N_INIT: 10
+    SEED: 0
+
+DBSCAN:
+    EPS: 0.7 # meters
+    MIN_SAMPLES: 2
+
+GRAPH_CC:
+    RADIUS: 0.7 # meters
+    CROSS_CAMERA_ONLY: False
+
+CLIQUE_COVER:
+    RADIUS: 0.7 # meters
+    CROSS_CAMERA_ONLY: True
+    STRATEGY: 'smallest_last' # networkx greedy_color strategy
+    INTERCHANGE: True
