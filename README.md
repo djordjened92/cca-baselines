@@ -39,9 +39,11 @@ color interchange, as in the referenced paper. Unlike the paper, singleton cliqu
 clusters rather than discarded, because every detection needs a label for evaluation.
 
 ## Requirements
+Dependencies are managed with [uv](https://docs.astral.sh/uv/):
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
+This creates `.venv/` with the locked versions from `uv.lock`. Add a dependency with `uv add <package>`.
 
 ## Data
 Data is not part of this repository. Put one pickle file per dataset in `DATA_ROOT` (default
@@ -70,7 +72,7 @@ per-dataset `MAX_DIST` value in the config to convert them to meters.
 
 ## Running
 ```bash
-python test.py --config config/config.yaml
+uv run test.py --config config/config.yaml
 ```
 For every dataset in `DATASETS` and every method in `METHODS`, the script prints the mean
 over scenes of these metrics: adjusted rand index (ARI), adjusted mutual information (AMI),
